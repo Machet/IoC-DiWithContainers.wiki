@@ -43,9 +43,22 @@ builder.RegisterDecorator<IService>(
     fromKey: "serviceDecorator1");
 ```
 ### Registering by Convention
-1. Finding assemblies
+Autofac provide few utility methods to ease convention configuration
+1. Finding assemblies 
+  * `.RegisterAssemblyTypes(assembly)`
 2. Filtering types
+  * `.Where((Type t) => `
+    * `t.IsClosedTypeOf(typeof(IGenericType<>))`
+    * `t.IsAssignableTo<IService>()`
+    * `t.IsInNamespace("string")`
+    * `t.IsInNamespaceOf<AnotherService>()`
+    * `t.Name.EndsWith("someString")`
+  * `.Except<TypeToExclude>()`
 3. Registering types
+  * `.As(lambdaToSelectInterface)`
+  * `.AsImplementedInterfaces()`
+  * `.AsClosedTypesOf(typeof(GenericType<>))`
+  * `.AsSelf()`
 
 See examples in [documentation](http://autofac.readthedocs.org/en/latest/register/scanning.html)
 
