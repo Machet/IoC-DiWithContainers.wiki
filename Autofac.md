@@ -61,7 +61,7 @@ builder.RegisterGeneric(typeof(GenericService<>))
        .As(typeof(IGenericService<>))
 ```
 ### Registering Open Generic Decorator
-It' simmilar to registering regular decorator - we also need to name inner registration
+It' simmilar to registering regular decorator - use `RegisterGenericDecorator' method - we also need to name inner registration.
 ```
 builder.RegisterGeneric(typeof(GenericService<>))
     .Named("innerService", typeof(IGenericService<>));
