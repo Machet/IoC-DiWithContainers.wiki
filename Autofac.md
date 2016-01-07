@@ -43,7 +43,8 @@ builder.RegisterDecorator<IService>(
     fromKey: "serviceDecorator1");
 ```
 ### Registering by Convention
-Autofac provide few utility methods to ease convention configuration
+Autofac provide few utility methods to ease convention configuration  
+
 1. Finding assemblies 
   * `.RegisterAssemblyTypes(assembly)`
 2. Filtering types
