@@ -29,10 +29,30 @@ After registering component it is possible to set lifestyle for component:
 * PerThread can be achieved by using child lifetime `.BeginLifetimeScope()`
 
 ### Registering Decorator
+To register decorator you need to name inner service and then use this name as `fromKey` argument in `.RegisterDecorator()` you can also use `toKey` argument to specify name for decorated service. Example:  
+```
+builder.RegisterType<Service>()  
+    .Named<IService>("service");
 
+builder.RegisterDecorator<IService>(
+    (container, inner) => new ServiceDecorator1(inner),
+    fromKey: "service", toKey: "serviceDecorator1");
+
+builder.RegisterDecorator<IService>(
+    (container, inner) => new ServiceDecorator2(inner),
+    fromKey: "serviceDecorator1");
+```
 ### Registering by Convention
+1. Finding assemblies
+2. Filtering types
+3. Registering types
+
+See examples in [documentation](http://autofac.readthedocs.org/en/latest/register/scanning.html)
 
 ### Using Container in Factory
+If you need resolve an instance during runtime its fine to inject `ILifetimeScope `or `IComponentContext `to factory (within composition root!). Do not inject `IContainer `as it might cause memory leaks. Those types should be already registered for you by autofac.  
+
+If you need to find components by key then you can use Autofac [keyed service lookup](http://autofac.readthedocs.org/en/latest/resolve/relationships.html#keyed-service-lookup-iindex-x-b). Check also other relationships.
 
 ### Registering Open Generic Types
 
