@@ -55,5 +55,19 @@ If you need resolve an instance during runtime its fine to inject `ILifetimeScop
 If you need to find components by key then you can use Autofac [keyed service lookup](http://autofac.readthedocs.org/en/latest/resolve/relationships.html#keyed-service-lookup-iindex-x-b). Check also other relationships.
 
 ### Registering Open Generic Types
-
+To register open generic type use `RegisterGeneric` method
+```
+builder.RegisterGeneric(typeof(GenericService<>))
+       .As(typeof(IGenericService<>))
+```
 ### Registering Open Generic Decorator
+It' simmilar to registering regular decorator - we also need to name inner registration
+```
+builder.RegisterGeneric(typeof(GenericService<>))
+    .Named("innerService", typeof(IGenericService<>));
+
+builder.RegisterGenericDecorator(
+    typeof(GenericServiceDecorator<>),
+    typeof(IGenericService<>),
+    fromKey: "innerService");
+```
