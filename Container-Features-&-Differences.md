@@ -4,7 +4,7 @@
 ### Property Injection
 ### Default Lifestyle
 * Autofac - Transient
-
+### Auto Verification
 ### Interception
 ### Typed Factory
 ### Startable
