@@ -41,11 +41,26 @@ All suported lifestyles:
 * Per Session deliberately not supported 
 
 ### Registering Decorator
+Registering open generic decorator is pretty straight forward. Decorators will be applied with given order. First decorator become most inner one, last decorator will be outer
 
 ### Registering by Convention
 
 ### Using Container in Factory
 
 ### Registering Open Generic Types
+There is overload of `Register` method that accept list of assemblies to scan in order to find implementations of specified interface/type. If we supply open generic type then all found types will be registered against closed type.  
+`container.Register(typeof(IService<>), new[] { typeof(IService<>).Assembly });`
 
 ### Registering Open Generic Decorator
+Registering open generic decorator is pretty straight forward. Decorators will be applied with given order. First decorator become most inner one, last decorator will be outer
+```
+container.RegisterDecorator(
+    typeof(IService<>),
+    typeof(ServiceDecorator1<>));
+
+container.RegisterDecorator(
+    typeof(IService<>),
+    typeof(ServiceDecorator2<>));
+```
+
+### Registering Collection
