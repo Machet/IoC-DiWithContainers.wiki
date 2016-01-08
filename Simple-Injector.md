@@ -30,7 +30,6 @@ All suported lifestyles:
 * Transient `Lifestyle.Transient`
 * Single `Lifestyle.Singleton`
 * Scoped `new LifetimeScopeLifestyle()`
-* NamedScope `.InstancePerMatchingLifetimeScope("myscope")`
 * Per Request `new WebRequestLifestyle()`
 * Per WebApi Request (WebApi can be hosted differently than MVC) `new WebApiRequestLifestyle()`
 * Per Wcf Operation `new WcfOperationLifestyle()`
