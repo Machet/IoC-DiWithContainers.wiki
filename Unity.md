@@ -100,3 +100,5 @@ new InjectionFactory((ctr, type, str) =>
     return decoratorInstance;
 });
 ```
+### Registering Collection
+Unity allow to register multiple instances for given component, but only one instance can be unnamed. This instance will be used by default during `Resolve`. All named instances (without unnamed!) will be returned for `ResolveAll` method
