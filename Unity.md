@@ -58,6 +58,23 @@ container.RegisterType<IProductRepository>(new InjectionFactory(createService));
 ```
 
 ### Registering by Convention
+To register types by convention `RegisterTypes` method should be used. It's quite complicated so please look in
+[documentation](https://msdn.microsoft.com/en-us/library/dn507479%28v=pandp.30%29.aspx) for details. This method requires 5 parameters (but 2-5 are optional):  
+
+1. Filtered collection of types on which registration should be performed. Its worth to use **All Classes** helper.
+2. Registration Type selection function. It should map single type to collection of types against which it should be registered. Its run on each type from point 1. Its worth to use **WithMappings** helper.
+3. Name selector function. It receive type and should return name for it's registration. You can use **WithName** helper for common cases.
+4. LifetimeManager selector function. It should return LifetimeManager for given type. **WithLifetime** helper can be used.
+5. InjectorMember selector function. It can be used to provide InjectionMembers for given type.
+
+```
+container.RegisterTypes(
+    AllClasses.FromAssemblies(assembly)
+        .Where(t => t.Name.EndsWith("Service")),
+    WithMappings.FromAllInterfaces,
+    (Type t) => "default",
+    WithLifetime.Transient);
+```
 
 ### Using Container in Factory
 You can inject container to factory by requiring `IUnityContainer` in constructor. Additional registrations are not required.
