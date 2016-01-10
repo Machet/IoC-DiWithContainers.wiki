@@ -58,6 +58,10 @@ Common lifestyles:
 * Pooled `.LifestylePooled()`
 
 ### Registering Decorator
+To use decorators just regiser your components in proper order: from outer to inner
+`container.Register(Component.For<IService>().ImplementedBy<ServiceDecoratorOuter>())`   
+`container.Register(Component.For<IService>().ImplementedBy<ServiceDecoratorInner>())`  
+`container.Register(Component.For<IService>().ImplementedBy<Service>())`  
 
 ### Registering by Convention
 Check out [documentation](https://github.com/castleproject/Windsor/blob/master/docs/registering-components-by-conventions.md) for more details.
@@ -90,5 +94,31 @@ container.Register(
         .ImplementedBy(typeof(GenericService<>)))
 ```
 ### Registering Open Generic Decorator
+There is [problem](http://stackoverflow.com/questions/17087489/registering-open-generic-decorators-for-typed-implementations-in-castle-windsor) in Windsor with mixing closed generic type with open generic decorator. When Windsor see multiple registrations for the same service it choose most specific one. It's for feature when you register multiple types with open generic registration and then you specify different registration with closed generic like:
+```
+container.Register(
+    Component.For(typeof(IGenericService<>))
+        .ImplementedBy(typeof(GenericService<>))
+        .Lifestyle.PerWebRequest)
+// This one should be different
+container.Register(
+    Component.For(typeof(IGenericService<SomeType>))
+        .ImplementedBy(typeof(GenericService<SomeType>))
+        .Lifestyle.Transient)
+```
+Please look at [here](http://stackoverflow.com/questions/12637216/how-can-i-register-a-generic-decorator-using-castle-windsor) for possible solutions.
 
 ### Registering Collection
+Windsor properly recognize `IEnumerable<T>` as request for all registered dependencies.
+ 
+However if your code is using `IList<T>` or or `T[]` then you need to setup resolvers to properly resolve such types:
+```
+container.Kernel.Resolver.AddSubResolver(new ArrayResolver(container.Kernel));
+container.Kernel.Resolver.AddSubResolver(new ListResolver(container.Kernel));
+```
+But asking for `List<T>`  will not work without explicit registration.
+```
+container.Register(Component.For<List<IService>>()
+   .UsingFactoryMethod(kernel => kernel.ResolveAll<IService>().ToList())
+   .LifeStyle.PerWebRequest);
+```
