@@ -1,5 +1,6 @@
 # Adapter
 Adapts one interface/class to another interface
+
 Real world example from common logging
 
 ```C#
