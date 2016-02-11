@@ -1,5 +1,6 @@
 # Regular
-'''
+
+''' C#
 public class ServiceDecoraptor : IService
 {
     private readonly IFactory<Service> factory;
@@ -21,7 +22,8 @@ public class ServiceDecoraptor : IService
 }
 
 # Disposable
-'''
+
+''' C#
 public class ServiceDecoraptor : IService
 {
     private readonly ServiceDependency dependency;
