@@ -10,3 +10,4 @@
 * [Types of Registrations](https://github.com/Machet/IoC-DiWithContainers/wiki/Different-Types-of-Registrations)
 * [Factories](https://github.com/Machet/IoC-DiWithContainers/wiki/Factory)
 * [Service Locator](https://github.com/Machet/IoC-DiWithContainers/wiki/Service-Locator)
+* [Decoraptor](https://github.com/Machet/IoC-DiWithContainers/wiki/Decoraptor)
