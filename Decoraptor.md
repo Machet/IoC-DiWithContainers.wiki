@@ -1,6 +1,6 @@
 # Regular
 
-''' C#
+``` C#
 public class ServiceDecoraptor : IService
 {
     private readonly IFactory<Service> factory;
@@ -20,10 +20,11 @@ public class ServiceDecoraptor : IService
         this.factory.Create().Operation2(xxx);
     }
 }
+```
 
 # Disposable
 
-''' C#
+``` C#
 public class ServiceDecoraptor : IService
 {
     private readonly ServiceDependency dependency;
@@ -41,3 +42,4 @@ public class ServiceDecoraptor : IService
         }
     }
 }
+```
