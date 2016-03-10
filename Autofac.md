@@ -63,6 +63,12 @@ Autofac provide few utility methods to ease convention configuration
 
 See examples in [documentation](http://autofac.readthedocs.org/en/latest/register/scanning.html)
 
+##### Notice
+To assign name during registering by convention you need to use `As` method and `KeyedService`. It's very hard to discover.
+```
+    .As(t => new KeyedService("name", interfaceSelection(t));
+```
+
 ### Using Container in Factory
 If you need resolve an instance during runtime its fine to inject `ILifetimeScope `or `IComponentContext `to factory (within composition root!). Do not inject `IContainer `as it might cause memory leaks. Those types should be already registered for you by autofac.  
 
