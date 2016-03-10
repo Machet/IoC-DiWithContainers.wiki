@@ -1,3 +1,11 @@
+# Tasks
+* [Task 1](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-1)
+* [Task 2](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-2)
+* [Task 3](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-3)
+* [Task 4](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-4)
+* [Task 5](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-5)
+* [Task 6](https://github.com/Machet/IoC-DiWithContainers/wiki/Task-6)
+
 # Containers
 * [Autofac](https://github.com/Machet/IoC-DiWithContainers/wiki/Autofac)
 * [Ninject](https://github.com/Machet/IoC-DiWithContainers/wiki/Ninject)
