@@ -29,3 +29,4 @@ Sometimes our users don't receive emails and we are not sure if our handlers has
 * There is no audit entry that says 'Event ... handled by AuditOccurrenceEventHandler'
 
 ##### Desired object graph
+![Task 6 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task6xx.png)
