@@ -8,7 +8,9 @@ There is request to create audit logs in order to check which operations are the
 * You are able to see audit logs when you perform Login or Reserve operations.
 
 ##### Desired object graph
-![Task 1 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task1.png)
+![Task 5 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task5.png)
+
+
 
 #### Bonus task - Auditing like a pro
 There is problem during login command. User password is stored within audit log and it is huge security risk to have it there, we should not store that information. In order to achieve that new and specialized `AuditingLoginCommandHandler` has been created. It is responsible to properly audit login command.
@@ -19,3 +21,6 @@ There is problem during login command. User password is stored within audit log 
 ##### Is it done?
 * You are able to see new audit logs when you perform Login and Reserve operations.
 * There is no password stored in audit for Login operation.
+
+##### Desired object graph
+![Task 5* object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task5x.png)
