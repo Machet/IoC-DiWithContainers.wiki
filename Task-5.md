@@ -5,11 +5,13 @@ There is request to create audit logs in order to check which operations are the
 * Register `AuditingCommandHandler` as decorator for all commands. Please notice that it should be wrapped by `TransactionalCommandHandler` to function properly. Check graph below for reference.
 
 ##### Is it done?
-* You are able to see audit logs when you perform Login or Reserve operations.
+* You are able to see audit logs when you perform Login and Reserve operations.
 
 ##### Desired object graph
 ![Task 5 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task5.png)
 
+
+***
 
 
 #### Bonus task - Auditing like a pro
