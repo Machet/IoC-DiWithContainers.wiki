@@ -1,7 +1,7 @@
 ## About project ##
 This is standard ASP.MVC app that simulate cinema. User is able to book seat for a seance. This project was created to exercise with using Dependency Injection (DI) with Inversion of Control (IoC) Containers. Currently application is composed using manual class wiring, choose preferred container and replace it.
 ##Setup
-Before tearing project apart play with it a little. Check what is happening when you try to book seat for movie. For logging in you can use accounts **user1 - user9** with **password 123**. 
+Before tearing project apart play with it a little. Check what is happening when you try to book seat for movie. For logging in you can use accounts **user1 - user9** with **123**. 
 
 When you are ready delete everything from `IoCCinema.CompositionRoot` except `ContextUserProvider` class, then remove lines containing errors. You are ready to introduce chosen container - download it from nuget along with Mvc supporting library if exist.
 
