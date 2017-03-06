@@ -94,8 +94,8 @@ abstract class Service
 		}
 	}
 	
-	public virtual int GetSomething { get; }   
-	public virtual void DoSomething()
+	public abstract int GetSomething { get; }   
+	public abstract void DoSomething();
 }
 
 class DefaultService: Service
