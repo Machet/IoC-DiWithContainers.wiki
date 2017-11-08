@@ -29,11 +29,11 @@ There are three default lifestyles that might be set using static utility proper
 All suported lifestyles:
 * Transient `Lifestyle.Transient`
 * Single `Lifestyle.Singleton`
-* Scoped `new LifetimeScopeLifestyle()`
+* Scoped `new ThreadScopedLifestyle()` - its bound to single thread and cannot be passed to different using async.
 * Per Request `new WebRequestLifestyle()`
-* Per WebApi Request (WebApi can be hosted differently than MVC) `new WebApiRequestLifestyle()`
+* Per WebApi Request (WebApi can be hosted differently than MVC) `new AsyncScopedLifestyle()`
 * Per Wcf Operation `new WcfOperationLifestyle()`
-* Per Execution Context Scope (async/await) `new ExecutionContextScopeLifestyle()`
+* Per Execution Context Scope (async/await) `new AsyncScopedLifestyle()`
 * Hybrid `Lifestyle.CreateHybrid(predicateSelector, lifestyleWhenTrue, lifestyleWhenFalse)`
 * Per Graph - can be simulated using one of Scoped lifestyles
 * Per Thread deliberately not supported 
