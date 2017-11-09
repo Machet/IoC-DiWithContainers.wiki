@@ -8,5 +8,8 @@ There is two more screens that display data to user: Notification and Audit. Its
 * Notification and Audit screens are displayed correctly
 * There is no exception on those screens (there might be exceptions on other actions)
 
+##### What I will learn?
+* How to do convention based registrations
+
 ##### Desired object graph
 ![Task 3 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task3.png)
