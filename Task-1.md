@@ -10,5 +10,9 @@ First task is just to display list of all movies. This is handled by HomeControl
 * There is no exception during displaying movie list (there might be exceptions on other actions)
 * Breakpoint placed in CinemaContext Dispose method is reached by application
 
+##### What I will learn?
+* How to do basic registrations
+* How to manage resources by using container
+
 ##### Desired object graph
 ![Task 1 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task1.png)
