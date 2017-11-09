@@ -15,5 +15,9 @@ Simmilary to repositories there should be convention for registering all command
 * There is no exceptions in application. 
 * Proper convention has been created.
 
+##### What I will learn?
+* How to register open generic types
+* How to write container based factory
+
 ##### Desired object graph
 ![Task 4 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task4.png)
