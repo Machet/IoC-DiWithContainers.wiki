@@ -9,5 +9,8 @@ When you choose seanse then application forces you to login. There is also optio
 * You are able to login and logout
 * No exception occurs during login and logout (there might be exceptions on other actions). If exception is thrown during login operation then make sure that `TransactionalCommandHandler` is applied properly
 
+##### What I will learn?
+* How to register decorator
+
 ##### Desired object graph
 ![Task 1 object graph](https://github.com/Machet/IoC-DiWithContainers/blob/master/IoCCinema/object%20graphs/task2.png)
