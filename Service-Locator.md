@@ -1,5 +1,5 @@
 ### Example
-####As static class:
+#### As static class:
 ```c#
 public Client 
 {
